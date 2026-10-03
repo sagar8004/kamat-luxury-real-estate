@@ -42,12 +42,21 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate, onOpenTourModal }) =
         {/* Top Tier: Logo & Newsletter */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start border-b border-[#044F92]/60 pb-14">
           <div className="lg:col-span-6 space-y-4">
-            <div className="inline-block bg-white px-4 py-2 rounded-lg shadow-md border border-white/30">
-              <img
-                src="/kamat-logo.png"
-                alt="Kamat Realty - Real Estate Developers"
-                className="h-11 sm:h-12 md:h-14 w-auto object-contain block"
-              />
+            <div className="flex items-center gap-3.5 flex-wrap">
+              <div className="inline-block bg-white px-4 py-2 rounded-lg shadow-md border border-white/30">
+                <img
+                  src="/kamat-logo.png"
+                  alt="Kamat Realty - Real Estate Developers"
+                  className="h-10 sm:h-11 md:h-12 w-auto object-contain block"
+                />
+              </div>
+              <div className="inline-block bg-white px-4 py-2 rounded-lg shadow-md border border-white/30">
+                <img
+                  src="/credai-goa-logo.png"
+                  alt="CREDAI Goa Member"
+                  className="h-10 sm:h-11 md:h-12 w-auto object-contain block"
+                />
+              </div>
             </div>
 
             <p className="text-xs text-blue-100/80 max-w-md font-light leading-relaxed">
@@ -149,9 +158,9 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate, onOpenTourModal }) =
           <div>
             <h5 className="font-semibold text-white uppercase tracking-widest text-[10px] mb-4">Corporate Office</h5>
             <div className="space-y-2.5 text-blue-100/80">
-              <p>Kamat Towers, EDC Patto, Panaji, Goa 403001</p>
-              <p className="font-mono text-white font-medium">+91 832 222 3456</p>
-              <p>concierge@kamatrealty.com</p>
+              <p>501, Kamat Metropolis, Behind Caculo Mall, St. Inez, Panaji, Goa 403001</p>
+              <p className="font-mono text-white font-medium">+91 876 703 0983 / +91 738 768 2343</p>
+              <p>sales@kamatrealty.com</p>
             </div>
           </div>
         </div>

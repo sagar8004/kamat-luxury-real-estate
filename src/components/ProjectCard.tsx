@@ -102,8 +102,19 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({
             <span className="uppercase tracking-wider">{property.location.area}, {property.location.region}</span>
           </div>
 
-          <h3 className="font-display text-2xl text-[#1a1a1a] mb-2 leading-tight group-hover:text-[#044F92] transition-colors">
-            {property.title}
+          <h3 className="font-display text-2xl text-[#1a1a1a] mb-2 leading-tight">
+            <Link
+              href={`/property/${property.id}`}
+              onClick={(e) => {
+                if (onSelectProperty) {
+                  e.preventDefault();
+                  onSelectProperty(property);
+                }
+              }}
+              className="hover:text-[#044F92] transition-colors cursor-pointer inline-block"
+            >
+              {property.title}
+            </Link>
           </h3>
 
           <p className="text-[#5a554e] text-xs line-clamp-2 mb-4 font-light leading-relaxed">
@@ -122,11 +133,11 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({
             </div>
           </div>
 
-          {/* Price and Possession */}
+          {/* RERA and Possession */}
           <div className="flex items-baseline justify-between mb-4">
             <div>
-              <p className="text-[9px] text-[#8c857d] uppercase tracking-widest font-semibold">Starting From</p>
-              <p className="text-lg font-bold text-[#044F92] font-display">{property.price.displayPrice}</p>
+              <p className="text-[9px] text-[#8c857d] uppercase tracking-widest font-semibold">Goa RERA No.</p>
+              <p className="text-xs font-mono font-bold text-[#044F92] tracking-wider mt-0.5">{property.specs.reraNumber}</p>
             </div>
             <div className="text-right">
               <p className="text-[9px] text-[#8c857d] uppercase tracking-widest font-semibold">Possession</p>

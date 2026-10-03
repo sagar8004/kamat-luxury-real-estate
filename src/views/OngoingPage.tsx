@@ -131,8 +131,8 @@ export const OngoingPage: React.FC<OngoingPageProps> = ({
                         <span className="text-[10px] uppercase tracking-widest text-[#044F92] font-semibold">
                           {property.location.area}, {property.location.region}
                         </span>
-                        <span className="text-sm font-bold text-[#044F92] font-display">
-                          {property.price.displayPrice}
+                        <span className="text-xs font-mono font-bold text-[#044F92] bg-[#f2f7fc] px-2.5 py-1 border border-[#cfe0ee]">
+                          Goa RERA: {property.specs.reraNumber}
                         </span>
                       </div>
 

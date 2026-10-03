@@ -23,13 +23,12 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     };
   }
 
-  const priceText = property.price?.displayPrice || 'Price on Request';
   const areaText = property.location?.area || 'Goa';
   const regionText = property.location?.region || 'Goa';
 
   return {
-    title: `${property.title} | ${property.specs.bhk} Villa in ${areaText}, Goa`,
-    description: `${property.tagline} Located in ${areaText}, ${regionText}. Starting at ${priceText}. Goa RERA: ${property.specs.reraNumber}. Handcrafted by Kamat Realty.`,
+    title: `${property.title} | ${property.specs.bhk} in ${areaText}, Goa`,
+    description: `${property.tagline} Located in ${areaText}, ${regionText}. Goa RERA: ${property.specs.reraNumber}. Handcrafted by Kamat Realty.`,
     openGraph: {
       title: `${property.title} | Luxury Residence in ${areaText}, Goa`,
       description: property.tagline,
@@ -85,8 +84,6 @@ export default async function Page({ params }: PageProps) {
     },
     offers: {
       '@type': 'Offer',
-      price: property.price.startingNumeric,
-      priceCurrency: 'INR',
       availability: 'https://schema.org/InStock',
       url: `https://kamatrealty.com/property/${property.id}`,
     },

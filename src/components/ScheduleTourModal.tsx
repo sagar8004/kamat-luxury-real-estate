@@ -6,6 +6,7 @@ import { X, Calendar, CheckCircle2, ShieldCheck, MapPin } from 'lucide-react';
 import confetti from 'canvas-confetti';
 import { PROPERTIES } from '../data/propertyService';
 import { PropertyItem } from '../types/property';
+import { WhatsAppIcon } from './WhatsAppIcon';
 
 interface ScheduleTourModalProps {
   isOpen: boolean;
@@ -187,11 +188,27 @@ export const ScheduleTourModal: React.FC<ScheduleTourModalProps> = ({
               <button
                 type="submit"
                 disabled={loading}
-                className="w-full py-3.5 bg-[#044F92] hover:bg-[#03396c] text-white font-semibold text-xs uppercase tracking-widest transition-colors shadow-md flex items-center justify-center gap-2 mt-3 disabled:opacity-50"
+                className="w-full py-3.5 bg-[#044F92] hover:bg-[#03396c] text-white font-semibold text-xs uppercase tracking-widest transition-colors shadow-md flex items-center justify-center gap-2 mt-3 disabled:opacity-50 cursor-pointer"
               >
                 <Calendar className="w-4 h-4" />
                 <span>{loading ? 'Confirming...' : 'Confirm Chauffeured Tour'}</span>
               </button>
+
+              <div className="relative flex py-1 items-center">
+                <div className="flex-grow border-t border-[#e5e1da]"></div>
+                <span className="flex-shrink mx-3 text-[10px] uppercase font-semibold text-[#8c857d] tracking-widest">or instant booking</span>
+                <div className="flex-grow border-t border-[#e5e1da]"></div>
+              </div>
+
+              <a
+                href={`https://wa.me/918322223456?text=Hello%20Kamat%20Realty%2C%20I%20would%20like%20to%20schedule%20a%20private%20site%20viewing%20for%20${encodeURIComponent(PROPERTIES.find(p => p.id === selectedPropId)?.title || 'your developments')}.`}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="w-full py-2.5 bg-white border border-[#25D366] text-[#128C7E] hover:bg-[#25D366]/10 text-xs font-semibold uppercase tracking-widest transition-colors flex items-center justify-center gap-2 shadow-xs group"
+              >
+                <WhatsAppIcon className="w-4 h-4 text-[#25D366] group-hover:scale-110 transition-transform" />
+                <span>Book Instantly via WhatsApp</span>
+              </a>
             </form>
           )}
         </motion.div>

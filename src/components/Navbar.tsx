@@ -169,6 +169,14 @@ export const Navbar: React.FC<NavbarProps> = ({
               Home
             </Link> */}
 
+            <Link
+              id="nav-link-legacy"
+              href="/about"
+              className={getLinkClasses('about')}
+            >
+              About
+            </Link>
+
             {/* Projects with Dropdown */}
             <div
               className="relative py-2 -my-2"
@@ -308,14 +316,6 @@ export const Navbar: React.FC<NavbarProps> = ({
             </Link>
 
             <Link
-              id="nav-link-legacy"
-              href="/about"
-              className={getLinkClasses('about')}
-            >
-              About
-            </Link>
-
-            <Link
               id="nav-link-contact"
               href="/contact"
               className={getLinkClasses('contact')}
@@ -327,14 +327,14 @@ export const Navbar: React.FC<NavbarProps> = ({
           {/* Right Action CTA & Concierge Hotline */}
           <div className="hidden sm:flex items-center gap-5">
             <a
-              href="tel:+918322223456"
+              href="tel:+918767030983"
               className={`flex items-center gap-1.5 text-xs transition-colors ${isTransparent ? 'text-blue-100 hover:text-white' : 'text-[#8c857d] hover:text-[#044F92]'
                 }`}
               title="Call VIP Concierge"
             >
               <Phone className={`w-3.5 h-3.5 ${isTransparent ? 'text-[#38bdf8]' : 'text-[#044F92]'}`} />
               <span className={`font-mono text-[12px] tracking-tight font-medium ${isTransparent ? 'text-white drop-shadow' : 'text-[#1a1a1a]'}`}>
-                +91 832 222 3456
+                +91 876 703 0983
               </span>
             </a>
 

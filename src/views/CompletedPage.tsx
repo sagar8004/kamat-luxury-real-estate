@@ -112,7 +112,9 @@ export const CompletedPage: React.FC<CompletedPageProps> = ({
                     <p className="text-xs text-[#4a4540] line-clamp-2 font-light">{property.tagline}</p>
 
                     <div className="pt-3 border-t border-[#e5e1da] flex items-center justify-between text-xs">
-                      <span className="text-[#8c857d] font-mono text-xs">{property.specs.bhk}</span>
+                      <span className="text-[#044F92] font-mono text-[11px] font-semibold bg-[#f2f7fc] px-2 py-0.5 border border-[#cfe0ee]">
+                        RERA: {property.specs.reraNumber}
+                      </span>
                       <span className="text-[#044F92] font-medium flex items-center gap-1 text-[11px] uppercase tracking-wider">
                         <CheckCircle2 className="w-3.5 h-3.5 text-[#044F92]" /> 100% Inhabited
                       </span>

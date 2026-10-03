@@ -63,7 +63,9 @@ export const ProjectDetailModal: React.FC<ProjectDetailModalProps> = ({
                 <span className="px-2.5 py-0.5 text-[9px] font-semibold uppercase tracking-widest bg-[#1a1a1a] text-white">
                   {property.status} • {(Array.isArray(property.category) ? property.category : [property.category]).join(' & ')}
                 </span>
-                <span className="text-xs text-[#8c857d] font-mono hidden sm:inline">{property.specs.reraNumber}</span>
+                <span className="text-[11px] text-[#044F92] font-mono font-semibold bg-[#f2f7fc] px-2.5 py-0.5 border border-[#cfe0ee]">
+                  Goa RERA: {property.specs.reraNumber}
+                </span>
               </div>
               <h2 className="font-serif text-2xl sm:text-3xl italic font-normal text-[#1a1a1a] mt-1">
                 {property.title}
@@ -158,11 +160,9 @@ export const ProjectDetailModal: React.FC<ProjectDetailModalProps> = ({
                 <div className="lg:col-span-5 space-y-4">
                   <div className="bg-[#fdfcfb] p-6 border border-[#e5e1da] space-y-4">
                     <div>
-                      <p className="text-[10px] text-[#8c857d] uppercase tracking-widest font-semibold">Starting Investment</p>
-                      <p className="font-serif text-3xl font-normal italic text-[#1a1a1a] mt-1">{property.price.displayPrice}</p>
-                      {property.price.unitPrice && (
-                        <p className="text-xs text-[#8c857d] font-mono mt-0.5">{property.price.unitPrice}</p>
-                      )}
+                      <p className="text-[10px] text-[#8c857d] uppercase tracking-widest font-semibold">Goa RERA Registration</p>
+                      <p className="font-mono text-xl font-bold text-[#044F92] tracking-wider mt-1">{property.specs.reraNumber}</p>
+                      <p className="text-xs text-emerald-700 font-medium mt-0.5">Approved & Regulated • Clear Title</p>
                     </div>
 
                     <div className="grid grid-cols-2 gap-3 pt-3 border-t border-[#e5e1da] text-xs">
@@ -281,11 +281,6 @@ export const ProjectDetailModal: React.FC<ProjectDetailModalProps> = ({
                           <h4 className="font-serif text-xl italic font-normal text-[#1a1a1a]">{plan.name}</h4>
                           <p className="text-xs text-[#8c857d]">{plan.type}</p>
                         </div>
-                        {plan.priceEstimate && (
-                          <span className="text-[11px] font-semibold px-2 py-0.5 bg-white text-[#1a1a1a] border border-[#e5e1da]">
-                            {plan.priceEstimate}
-                          </span>
-                        )}
                       </div>
 
                       <div className="aspect-[4/3] overflow-hidden bg-white border border-[#e5e1da] p-2">

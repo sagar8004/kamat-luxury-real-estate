@@ -264,8 +264,8 @@ export const CommercialPage: React.FC = () => {
 
                   <div className="mt-8 pt-6 border-t border-white/15 flex items-center justify-between">
                     <div>
-                      <p className="text-[10px] uppercase tracking-widest text-[#38bdf8] font-bold">Starting Investment</p>
-                      <p className="text-2xl font-display font-normal text-white">₹75 Lakhs*</p>
+                      <p className="text-[10px] uppercase tracking-widest text-[#38bdf8] font-bold">Goa RERA Approved</p>
+                      <p className="text-xl font-display font-medium text-white">Commercial Grade-A</p>
                     </div>
                     <button
                       onClick={() => tourModalContext.openTourModal()}

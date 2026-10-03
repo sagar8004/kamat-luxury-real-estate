@@ -15,6 +15,7 @@ import { PROPERTIES } from '../data/propertyService';
 import { useTourModal } from '../context/TourModalContext';
 import { formatAreaUnit, AreaUnit } from '../utils/areaConverter';
 import { getLandmarkIcon, getLandmarkLabel } from '../utils/landmarkIcons';
+import { WhatsAppIcon } from '../components/WhatsAppIcon';
 
 interface PropertyDetailPageProps {
   property: PropertyItem;
@@ -94,7 +95,9 @@ export const PropertyDetailPage: React.FC<PropertyDetailPageProps> = ({
             <span>Back to Developments</span>
           </button>
           <div className="flex items-center gap-3">
-            <span className="text-[10px] uppercase font-mono tracking-widest text-[#8c857d]">Goa RERA Regulated</span>
+            <span className="text-[10px] uppercase font-mono tracking-widest text-[#8c857d]">
+              Goa RERA: <strong className="text-[#044F92]">{property.specs.reraNumber}</strong>
+            </span>
             <div className="w-1.5 h-1.5 rounded-full bg-emerald-500" />
           </div>
         </div>
@@ -115,9 +118,12 @@ export const PropertyDetailPage: React.FC<PropertyDetailPageProps> = ({
             <p className="text-xs sm:text-sm text-[#8c857d] font-light max-w-2xl">{property.tagline}</p>
           </div>
 
-          <div className="flex flex-col items-start md:items-end space-y-2">
-            <p className="text-[10px] uppercase tracking-widest text-[#8c857d] font-semibold">Starting Price</p>
-            <p className="font-mono text-3xl sm:text-4xl font-bold text-[#044F92]">{property.price.displayPrice}</p>
+          <div className="flex flex-col items-start md:items-end space-y-1.5">
+            <div className="inline-flex items-center gap-1.5 px-3 py-1 bg-[#f2f7fc] border border-[#cfe0ee]">
+              <ShieldCheck className="w-3.5 h-3.5 text-[#044F92]" />
+              <span className="text-[10px] uppercase tracking-widest text-[#044F92] font-semibold">RERA Registered</span>
+            </div>
+            <p className="font-mono text-xl sm:text-2xl font-bold text-[#1a1a1a] tracking-wider">{property.specs.reraNumber}</p>
             <p className="text-[11px] text-emerald-700 font-medium">Clear Title • 100% Freehold</p>
           </div>
         </div>
@@ -155,7 +161,12 @@ export const PropertyDetailPage: React.FC<PropertyDetailPageProps> = ({
 
             {/* Quick Action Box */}
             <div className="bg-[#f2f7fc] p-6 border border-[#cfe0ee] space-y-4">
-              <h3 className="font-display text-xl text-[#044F92]">Schedule Private Viewing</h3>
+              <div className="flex items-center justify-between">
+                <h3 className="font-display text-xl text-[#044F92]">Schedule Private Viewing</h3>
+                <div className="w-7 h-7 rounded-full bg-[#25D366]/10 flex items-center justify-center text-[#25D366]">
+                  <WhatsAppIcon className="w-4 h-4 text-[#25D366]" />
+                </div>
+              </div>
               <p className="text-xs text-[#4a4540]">
                 Chauffeured site visits available Monday to Sunday from Panaji headquarters.
               </p>
@@ -167,12 +178,12 @@ export const PropertyDetailPage: React.FC<PropertyDetailPageProps> = ({
                   Book Chauffeured Tour
                 </button>
                 <a
-                  href={`https://wa.me/918322223456?text=Hello%20Kamat%20Realty%2C%20I%20am%20interested%20in%20learning%20more%20about%20${encodeURIComponent(property.title)}%20in%20${encodeURIComponent(property.location.area)}.`}
+                  href={`https://wa.me/918767030983?text=Hello%20Kamat%20Realty%2C%20I%20am%20interested%20in%20learning%20more%20about%20${encodeURIComponent(property.title)}%20in%20${encodeURIComponent(property.location.area)}.`}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="w-full py-2.5 bg-white border border-[#044F92] text-[#044F92] hover:bg-white/80 text-xs font-semibold uppercase tracking-widest transition-colors flex items-center justify-center gap-2"
+                  className="w-full py-2.5 bg-white border border-[#25D366] text-[#128C7E] hover:bg-[#25D366]/10 text-xs font-semibold uppercase tracking-widest transition-colors flex items-center justify-center gap-2 shadow-xs group"
                 >
-                  <MessageSquare className="w-3.5 h-3.5 text-[#044F92]" />
+                  <WhatsAppIcon className="w-4 h-4 text-[#25D366] group-hover:scale-110 transition-transform" />
                   <span>WhatsApp Concierge</span>
                 </a>
 
@@ -410,9 +421,6 @@ export const PropertyDetailPage: React.FC<PropertyDetailPageProps> = ({
                         >
                           <p className="font-bold text-sm">{fp.name}</p>
                           <p className="text-xs text-[#8c857d] mt-1">{fp.type} • Carpet: {formatAreaUnit(fp.carpetArea, areaUnit)}</p>
-                          {fp.priceEstimate && (
-                            <p className="text-xs font-semibold text-[#044F92] mt-1">{fp.priceEstimate}</p>
-                          )}
                         </button>
                       ))}
                     </div>

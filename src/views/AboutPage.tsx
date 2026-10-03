@@ -7,7 +7,7 @@ import { motion, useScroll, useSpring, useTransform, AnimatePresence } from 'mot
 import {
   Award, ShieldCheck, Compass, Users, CheckCircle2, Building2,
   Sparkles, ArrowRight, Quote, FileCheck, Clock, Layers,
-  HeartHandshake, Check, Zap, ChevronDown
+  HeartHandshake, Check, Zap, ChevronDown, User, GraduationCap, Briefcase
 } from 'lucide-react';
 import { ScrollReveal, StaggerContainer, StaggerItem } from '../components/ScrollReveal';
 import { useTourModal } from '../context/TourModalContext';
@@ -45,6 +45,66 @@ export const AboutPage: React.FC<AboutPageProps> = ({
 
   const [activeFocusIndex, setActiveFocusIndex] = useState<number>(0);
   const [currentMilestoneIndex, setCurrentMilestoneIndex] = useState<number>(0);
+  const [activeIntegrityTab, setActiveIntegrityTab] = useState<number>(0);
+
+  const integrityStandards = [
+    {
+      id: 'structural',
+      title: 'Structural Permanence',
+      icon: <Building2 className="w-4 h-4" />,
+      badge: '100-Year Life Design',
+      stat: 'M35 Grade Concrete',
+      substat: 'Saline-proof tropical foundation',
+      headline: 'Reinforced Coastal Framework',
+      points: [
+        'High-grade Fe550D TMT corrosion-resistant steel framework',
+        'Laterite stone composite masonry for natural thermal cooling',
+        'Multi-tier sub-basement & podium membrane waterproofing'
+      ]
+    },
+    {
+      id: 'legal',
+      title: '100% Legal Sanctity',
+      icon: <ShieldCheck className="w-4 h-4" />,
+      badge: 'Zero Litigation Guarantee',
+      stat: '100% Freehold',
+      substat: 'Single-owner direct conveyances',
+      headline: 'Absolute Legal Due Diligence',
+      points: [
+        '30-year forensic title verification by senior high-court advocates',
+        'Mandatory Goa RERA registration prior to public booking launch',
+        'Zero ancestral encumbrances & fully updated mutation records'
+      ]
+    },
+    {
+      id: 'coastal',
+      title: 'Coastal Architecture',
+      icon: <Compass className="w-4 h-4" />,
+      badge: 'Microclimate Ergonomics',
+      stat: 'Schuco Glazing',
+      substat: 'Acoustic & wind-load engineered',
+      headline: 'Biophilic Coastal Ergonomics',
+      points: [
+        'Acoustic double-glazed sliding systems resisting marine winds',
+        'Cross-ventilation orientation capturing continuous sea breezes',
+        'Teakwood entrance framing with natural Kota and Granite finishes'
+      ]
+    },
+    {
+      id: 'delivery',
+      title: 'Execution Excellence',
+      icon: <Award className="w-4 h-4" />,
+      badge: 'Timely Handover Record',
+      stat: '32+ Years',
+      substat: 'Generational engineering trust',
+      headline: 'Institutional Civil Oversight',
+      points: [
+        'Direct partnerships with Kohler, Jaquar, Schindler, and KEI',
+        'Continuous lab testing for concrete slump & compressive strength',
+        'Dedicated post-handover property maintenance concierge in Panaji'
+      ]
+    }
+  ];
 
   // Clean Milestone Data (Strictly: Year, Badge, Title, Tagline, Description)
   const milestones: CleanMilestone[] = [
@@ -269,20 +329,103 @@ export const AboutPage: React.FC<AboutPageProps> = ({
             </ScrollReveal>
           </div>
 
+          {/* Interactive Engineering & Standards Showcase (Replaced static image) */}
           <div className="lg:col-span-6 relative">
             <ScrollReveal variant="from-behind" distance={30}>
-              <div className="aspect-[4/3] bg-[#f4f1ee] border border-[#cfe0ee] p-2 shadow-2xl overflow-hidden group">
-                <img
-                  src="reception_desk.webp"
-                  alt="Kamat Architectural Legacy"
-                  className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
-                />
+              <div className="bg-white border border-[#cfe0ee] shadow-2xl p-6 sm:p-8 relative overflow-hidden">
+                <div className="flex items-center justify-between pb-4 border-b border-[#e5e1da]">
+                  <div className="flex items-center gap-2">
+                    <span className="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse" />
+                    <span className="text-[11px] uppercase tracking-widest font-bold text-[#044F92]">
+                      Live Quality Standards & Verification
+                    </span>
+                  </div>
+                  <span className="text-[10px] font-mono text-[#8c857d] uppercase tracking-wider bg-[#f2f7fc] px-2 py-0.5 border border-[#cfe0ee]">
+                    ISO & RERA Certified
+                  </span>
+                </div>
+
+                {/* Interactive Category Selector Tabs */}
+                <div className="grid grid-cols-2 sm:grid-cols-4 gap-1.5 pt-4 pb-4">
+                  {integrityStandards.map((item, idx) => {
+                    const isActive = activeIntegrityTab === idx;
+                    return (
+                      <button
+                        key={item.id}
+                        type="button"
+                        onClick={() => setActiveIntegrityTab(idx)}
+                        className={`p-2.5 text-left border transition-all cursor-pointer flex flex-col justify-between ${
+                          isActive
+                            ? 'bg-[#044F92] text-white border-[#044F92] shadow-md'
+                            : 'bg-[#fdfcfb] text-[#1a1a1a] border-[#e5e1da] hover:border-[#044F92]'
+                        }`}
+                      >
+                        <div className={`mb-1.5 ${isActive ? 'text-white' : 'text-[#044F92]'}`}>
+                          {item.icon}
+                        </div>
+                        <span className="text-[10px] font-bold leading-tight line-clamp-1">
+                          {item.title}
+                        </span>
+                      </button>
+                    );
+                  })}
+                </div>
+
+                {/* Dynamic Active Standard Content Box */}
+                <AnimatePresence mode="wait">
+                  <motion.div
+                    key={activeIntegrityTab}
+                    initial={{ opacity: 0, y: 8 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    exit={{ opacity: 0, y: -8 }}
+                    transition={{ duration: 0.25 }}
+                    className="p-5 bg-[#f2f7fc] border border-[#cfe0ee] space-y-3"
+                  >
+                    <div className="flex items-center justify-between">
+                      <span className="text-[10px] uppercase font-mono tracking-widest font-bold text-[#044F92] bg-white px-2 py-0.5 border border-[#cfe0ee]">
+                        {integrityStandards[activeIntegrityTab].badge}
+                      </span>
+                      <span className="text-xs font-bold font-mono text-[#044F92]">
+                        {integrityStandards[activeIntegrityTab].stat}
+                      </span>
+                    </div>
+
+                    <h4 className="font-display text-lg font-semibold text-[#1a1a1a]">
+                      {integrityStandards[activeIntegrityTab].headline}
+                    </h4>
+
+                    <div className="space-y-2 pt-1">
+                      {integrityStandards[activeIntegrityTab].points.map((pt, i) => (
+                        <div key={i} className="flex items-start gap-2 text-xs text-[#4a4540]">
+                          <CheckCircle2 className="w-3.5 h-3.5 text-[#044F92] shrink-0 mt-0.5" />
+                          <span>{pt}</span>
+                        </div>
+                      ))}
+                    </div>
+                  </motion.div>
+                </AnimatePresence>
+
+                {/* Live Core Guarantees Grid */}
+                <div className="grid grid-cols-3 gap-2 pt-4 mt-2 border-t border-[#e5e1da] text-center">
+                  <div className="p-2 bg-[#fdfcfb] border border-[#e5e1da]">
+                    <p className="font-mono text-base font-bold text-[#044F92]">32+ Yrs</p>
+                    <p className="text-[9px] text-[#8c857d] uppercase tracking-wider mt-0.5 font-medium">Proven Handover</p>
+                  </div>
+                  <div className="p-2 bg-[#fdfcfb] border border-[#e5e1da]">
+                    <p className="font-mono text-base font-bold text-[#044F92]">100%</p>
+                    <p className="text-[9px] text-[#8c857d] uppercase tracking-wider mt-0.5 font-medium">Clear Title</p>
+                  </div>
+                  <div className="p-2 bg-[#fdfcfb] border border-[#e5e1da]">
+                    <p className="font-mono text-base font-bold text-[#044F92]">0 Litigations</p>
+                    <p className="text-[9px] text-[#8c857d] uppercase tracking-wider mt-0.5 font-medium">Peace of Mind</p>
+                  </div>
+                </div>
               </div>
             </ScrollReveal>
           </div>
         </div>
 
-        {/* 2. MESSAGE FROM PARTNER - MR. ROHAN R. KAMAT */}
+        {/* 2. LEADERSHIP PROFILE - MR. ROHAN R. KAMAT */}
         <ScrollReveal variant="from-behind" distance={40}>
           <div className="relative bg-white border border-[#cfe0ee] shadow-2xl overflow-hidden p-8 sm:p-12 lg:p-16">
             {/* Ambient luxury gradient accents */}
@@ -291,31 +434,52 @@ export const AboutPage: React.FC<AboutPageProps> = ({
 
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center relative z-10">
 
-              {/* Partner Portrait Column */}
+              {/* Partner Portrait Column (Dummy Profile Avatar) */}
               <div className="lg:col-span-5 flex flex-col items-center text-center sm:text-left sm:items-start">
-                <div className="relative w-full max-w-sm aspect-square bg-[#f2f7fc] border-2 border-[#044F92]/30 p-2 shadow-xl overflow-hidden group">
-                  <img
-                    src="/team/rohan-kamat.jpg"
-                    alt="Mr. Rohan R. Kamat - Partner, Kamat Realty"
-                    className="w-full h-full object-cover group-hover:scale-103 transition-transform duration-700"
-                  />
-                  {/* Floating luxury badge */}
-                  <div className="absolute bottom-4 left-4 right-4 bg-white/95 backdrop-blur-md p-3 border border-[#cfe0ee] shadow-lg flex items-center justify-between">
-                    <div>
-                      <h4 className="font-display font-bold text-[#1a1a1a] text-sm">Mr. Rohan R. Kamat</h4>
-                      <p className="text-[10px] text-[#044F92] font-semibold uppercase tracking-widest">Partner, Kamat Realty</p>
+                <div className="relative w-full max-w-sm aspect-square bg-gradient-to-br from-[#02203d] via-[#044F92] to-[#032b50] border-2 border-[#044F92]/40 p-6 shadow-xl overflow-hidden group flex flex-col justify-between text-white">
+                  
+                  {/* Top Header in Card */}
+                  <div className="flex items-center justify-between w-full">
+                    <div className="inline-flex items-center gap-1.5 px-2.5 py-1 bg-white/10 backdrop-blur-md border border-white/20 text-[9px] uppercase tracking-widest font-semibold text-blue-200">
+                      <ShieldCheck className="w-3 h-3 text-[#38bdf8]" />
+                      <span>Executive Leadership</span>
                     </div>
-                    <ShieldCheck className="w-5 h-5 text-[#044F92]" />
+                    <span className="w-2 h-2 rounded-full bg-emerald-400" />
+                  </div>
+
+                  {/* Dummy Profile Avatar Icon & Monogram */}
+                  <div className="my-auto flex flex-col items-center justify-center py-4">
+                    <div className="relative w-28 h-28 rounded-full bg-gradient-to-tr from-white/10 to-white/25 border-2 border-white/40 shadow-inner flex items-center justify-center mb-3 group-hover:scale-105 transition-transform duration-500">
+                      <div className="w-22 h-22 rounded-full bg-[#02203d] border border-white/30 flex items-center justify-center">
+                        <span className="font-display text-3xl font-bold tracking-wider text-white">RK</span>
+                      </div>
+                      <div className="absolute bottom-0 right-1 w-7 h-7 rounded-full bg-[#38bdf8] text-[#02203d] flex items-center justify-center shadow-md">
+                        <User className="w-4 h-4" />
+                      </div>
+                    </div>
+                    <h4 className="font-display font-bold text-white text-lg tracking-wide">Mr. Rohan Ramesh Kamat</h4>
+                    <p className="text-xs text-blue-200 font-light mt-0.5">Partner, Kamat Realty</p>
+                  </div>
+
+                  {/* Floating luxury credential footer */}
+                  <div className="bg-white/10 backdrop-blur-md p-3 border border-white/20 w-full flex items-center justify-between text-left">
+                    <div>
+                      <p className="text-[10px] text-blue-100 font-mono font-medium">B.E. (Engineering)</p>
+                      <p className="text-[9px] text-[#38bdf8] uppercase tracking-wider font-semibold">PGDM — Goa Institute of Management</p>
+                    </div>
+                    <Award className="w-5 h-5 text-[#38bdf8] shrink-0" />
                   </div>
                 </div>
 
                 {/* Quick Credentials Pills */}
                 <div className="flex flex-wrap gap-2 mt-5">
-                  <span className="text-[10px] uppercase font-bold tracking-wider px-3 py-1 bg-[#f2f7fc] text-[#044F92] border border-[#cfe0ee]">
-                    Engineering Precision
+                  <span className="text-[10px] uppercase font-bold tracking-wider px-3 py-1 bg-[#f2f7fc] text-[#044F92] border border-[#cfe0ee] flex items-center gap-1.5">
+                    <GraduationCap className="w-3 h-3 text-[#044F92]" />
+                    Engineering & PGDM (GIM)
                   </span>
-                  <span className="text-[10px] uppercase font-bold tracking-wider px-3 py-1 bg-[#f2f7fc] text-[#044F92] border border-[#cfe0ee]">
-                    Generational Legacy
+                  <span className="text-[10px] uppercase font-bold tracking-wider px-3 py-1 bg-[#f2f7fc] text-[#044F92] border border-[#cfe0ee] flex items-center gap-1.5">
+                    <Briefcase className="w-3 h-3 text-[#044F92]" />
+                    Industry Experience Since 2012
                   </span>
                 </div>
               </div>
@@ -325,29 +489,55 @@ export const AboutPage: React.FC<AboutPageProps> = ({
                 <div className="space-y-2">
                   <div className="inline-flex items-center gap-2 text-xs uppercase tracking-[0.25em] text-[#044F92] font-bold">
                     <Quote className="w-4 h-4 text-[#044F92]" />
-                    <span>Leadership Perspective</span>
+                    <span>Partner Bio & Leadership</span>
                   </div>
-                  <h2 className="font-display text-3xl sm:text-4xl text-[#1a1a1a] leading-tight">
-                    "Every home we construct is built as though our own family would inhabit it for a century."
+                  <h2 className="font-display text-2xl sm:text-3xl lg:text-4xl text-[#1a1a1a] leading-tight">
+                    Mr. Rohan Ramesh Kamat
                   </h2>
+                  <p className="text-xs text-[#044F92] uppercase tracking-widest font-semibold">
+                    Partner & Executive Director, Kamat Realty
+                  </p>
                 </div>
 
-                <div className="space-y-4 text-sm text-[#4a4540] font-light leading-relaxed border-l-2 border-[#044F92] pl-5">
-                  <p>
-                    "When our clients invest in Goa, they are not merely purchasing square footage — they are entrusting us with their aspirations of peace, legacy, and family heritage. That responsibility guides every architectural blueprint, vendor partnership, and legal verification we undertake."
+                {/* Client Exact Bio Text */}
+                <div className="space-y-4 text-sm text-[#4a4540] font-light leading-relaxed border-l-2 border-[#044F92] pl-5 bg-[#fdfcfb] p-4 border border-[#e5e1da]">
+                  <p className="text-[#1a1a1a] font-normal leading-relaxed">
+                    Mr. Rohan Ramesh Kamat is a Graduate in Engineering and holds a Post Graduate Diploma in Management (PGDM) from Goa Institute of Management.
                   </p>
-                  <p>
-                    "Our vision at Kamat Realty bridges Goa’s timeless architectural soul with cutting-edge sustainable engineering: from solar integration and smart home automation to uncompromised coastal waterproofing. We promise transparent, single-owner clear titles and on-time possession without exceptions."
+                  <p className="leading-relaxed">
+                    Mr. Rohan R. Kamat has gained industry experience through stints at construction sites operating under Kamat Construction Pvt. Ltd. and Group companies, since 2012. Having worked in different departments of the Parent company, he has gained an in-depth knowledge of the sector.
                   </p>
+                  <p className="leading-relaxed font-medium text-[#044F92]">
+                    Mr. Rohan Kamat was also involved in the execution of Vivanta by Taj, Miramar.
+                  </p>
+                </div>
+
+                {/* Execution Highlights Summary */}
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2">
+                  <div className="p-3 bg-[#f2f7fc] border border-[#cfe0ee] flex items-start gap-2.5">
+                    <Building2 className="w-4 h-4 text-[#044F92] shrink-0 mt-0.5" />
+                    <div>
+                      <p className="text-xs font-bold text-[#1a1a1a]">Vivanta by Taj, Miramar</p>
+                      <p className="text-[10px] text-[#8c857d]">Hands-on project execution involvement</p>
+                    </div>
+                  </div>
+
+                  <div className="p-3 bg-[#f2f7fc] border border-[#cfe0ee] flex items-start gap-2.5">
+                    <CheckCircle2 className="w-4 h-4 text-[#044F92] shrink-0 mt-0.5" />
+                    <div>
+                      <p className="text-xs font-bold text-[#1a1a1a]">Cross-Department Expertise</p>
+                      <p className="text-[10px] text-[#8c857d]">Construction, management & strategy</p>
+                    </div>
+                  </div>
                 </div>
 
                 <div className="pt-4 flex items-center justify-between border-t border-[#e5e1da]">
                   <div>
-                    <p className="font-display text-lg font-bold text-[#1a1a1a]">Rohan R. Kamat</p>
-                    <p className="text-xs text-[#8c857d]">Partner & Chief Strategy Officer, Kamat Realty</p>
+                    <p className="font-display text-lg font-bold text-[#1a1a1a]">Mr. Rohan R. Kamat</p>
+                    <p className="text-xs text-[#8c857d]">Partner, Kamat Realty</p>
                   </div>
-                  <div className="px-4 py-1.5 bg-[#f2f7fc] border border-[#cfe0ee] text-[#044F92] text-xs font-semibold uppercase tracking-widest">
-                    Goa Built • Since 1994
+                  <div className="px-4 py-1.5 bg-[#f2f7fc] border border-[#cfe0ee] text-[#044F92] text-xs font-semibold uppercase tracking-widest font-mono">
+                    Goa Institute of Management Alum
                   </div>
                 </div>
               </div>

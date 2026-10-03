@@ -221,7 +221,7 @@ export const InteractiveProjectMap: React.FC<InteractiveProjectMapProps> = ({
               <p class="text-xs text-[#5a554e] line-clamp-1 mt-1 font-light">${property.specs.bhk}</p>
               
               <div class="flex items-baseline justify-between mt-2.5 pt-2 border-t border-[#e5e1da]">
-                <span class="text-xs font-bold text-[#044F92] font-display">${property.price.displayPrice}</span>
+                <span class="text-[10px] font-mono font-bold text-[#044F92]">RERA: ${property.specs.reraNumber}</span>
                 <span class="text-[9px] text-[#8c857d] uppercase tracking-wider">${property.specs.possessionDate}</span>
               </div>
 
