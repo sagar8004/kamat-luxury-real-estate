@@ -151,7 +151,7 @@ export const Navbar: React.FC<NavbarProps> = ({
               <img
                 src="/kamat-logo.png"
                 alt="Kamat Realty - Real Estate Developers"
-                className="h-10 sm:h-12 md:h-13 w-auto object-contain block drop-shadow-sm"
+                className="h-12 sm:h-14 md:h-16 w-auto object-contain block drop-shadow-sm"
               />
             </div>
           </Link>

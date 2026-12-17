@@ -61,7 +61,7 @@ export const RedevelopmentFloatingCTA: React.FC = () => {
             {/* Icon Container with Rotating Glow Ring */}
             <div className="relative w-9 h-9 rounded-full bg-white/10 border border-cyan-400/40 flex items-center justify-center flex-shrink-0">
               <Building2 className="w-4 h-4 text-cyan-300 group-hover:scale-110 transition-transform duration-300" />
-              
+
               {/* Little Sparkle Badge */}
               <motion.span
                 animate={{ rotate: [0, 15, -15, 0], scale: [1, 1.2, 1] }}
@@ -76,12 +76,12 @@ export const RedevelopmentFloatingCTA: React.FC = () => {
             <div className="flex flex-col text-left">
               <div className="flex items-center gap-1.5">
                 <span className="text-[9px] uppercase tracking-[0.2em] text-cyan-300 font-bold">
-                  Kamat Redevelopment
+                  Unlock Property Value
                 </span>
                 <span className="inline-block w-1.5 h-1.5 rounded-full bg-cyan-400 animate-ping" />
               </div>
               <span className="font-display text-xs sm:text-sm font-semibold tracking-wide text-white group-hover:text-cyan-100 transition-colors">
-                Unlock Property Value
+                Kamat Redevelopment
               </span>
             </div>
 
