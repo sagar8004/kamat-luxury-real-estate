@@ -99,7 +99,7 @@ export const FinancePage: React.FC<FinancePageProps> = ({
         </StaggerContainer>
 
         {/* Callout Box */}
-        <ScrollReveal variant="from-left" distance={30}>
+        {/* <ScrollReveal variant="from-left" distance={30}>
           <div className="bg-[#f2f7fc] border border-[#cfe0ee] p-8 flex flex-col md:flex-row items-center justify-between gap-6 shadow-md">
             <div className="space-y-1">
               <h3 className="font-display text-2xl text-[#044F92]">Need a Bespoke Financial & Rental Pro-Forma?</h3>
@@ -112,7 +112,7 @@ export const FinancePage: React.FC<FinancePageProps> = ({
               Consult Wealth Director
             </button>
           </div>
-        </ScrollReveal>
+        </ScrollReveal> */}
       </div>
     </div>
   );

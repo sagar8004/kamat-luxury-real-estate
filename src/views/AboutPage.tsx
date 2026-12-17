@@ -109,28 +109,20 @@ export const AboutPage: React.FC<AboutPageProps> = ({
   // Clean Milestone Data (Strictly: Year, Badge, Title, Tagline, Description)
   const milestones: CleanMilestone[] = [
     {
-      id: 'm-1994',
-      year: '1994',
+      id: 'm-2016',
+      year: '2016',
       badge: 'Foundation & Integrity',
       title: 'The Genesis of Architectural Permanence',
       tagline: 'Zero-litigation legal covenant established in Panaji',
       desc: 'Founded by Er. Rajesh Kamat with an unyielding mandate: 100% single-owner clear titles, zero ancestral encumbrances, and concrete engineered for a hundred-year lifecycle against tropical coastal monsoons.'
     },
     {
-      id: 'm-2005',
-      year: '2005',
+      id: 'm-2018',
+      year: '2018',
       badge: 'Coastal Horizon',
       title: 'Miramar Oceanfront Skyline Landmark',
       tagline: 'First acoustic & thermal glazed residences on the Arabian sea shoreline',
       desc: 'Delivered landmark sea-facing penthouses and commercial headquarters. Pioneered German soundproof Schuco glazing and multi-tier sub-basement waterproofing along the Mandovi estuary.'
-    },
-    {
-      id: 'm-2014',
-      year: '2014',
-      badge: 'Commercial Excellence',
-      title: 'Grade-A Corporate & Retail Hubs',
-      tagline: 'Setting business infrastructure benchmarks across North Goa',
-      desc: 'Engineered high-street retail destinations and corporate office addresses in Mapusa and Panaji with automated multi-tier parking, central HVAC grids, and dedicated dual-power transformer substations.'
     },
     {
       id: 'm-2019',
@@ -354,11 +346,10 @@ export const AboutPage: React.FC<AboutPageProps> = ({
                         key={item.id}
                         type="button"
                         onClick={() => setActiveIntegrityTab(idx)}
-                        className={`p-2.5 text-left border transition-all cursor-pointer flex flex-col justify-between ${
-                          isActive
-                            ? 'bg-[#044F92] text-white border-[#044F92] shadow-md'
-                            : 'bg-[#fdfcfb] text-[#1a1a1a] border-[#e5e1da] hover:border-[#044F92]'
-                        }`}
+                        className={`p-2.5 text-left border transition-all cursor-pointer flex flex-col justify-between ${isActive
+                          ? 'bg-[#044F92] text-white border-[#044F92] shadow-md'
+                          : 'bg-[#fdfcfb] text-[#1a1a1a] border-[#e5e1da] hover:border-[#044F92]'
+                          }`}
                       >
                         <div className={`mb-1.5 ${isActive ? 'text-white' : 'text-[#044F92]'}`}>
                           {item.icon}
@@ -437,7 +428,7 @@ export const AboutPage: React.FC<AboutPageProps> = ({
               {/* Partner Portrait Column (Dummy Profile Avatar) */}
               <div className="lg:col-span-5 flex flex-col items-center text-center sm:text-left sm:items-start">
                 <div className="relative w-full max-w-sm aspect-square bg-gradient-to-br from-[#02203d] via-[#044F92] to-[#032b50] border-2 border-[#044F92]/40 p-6 shadow-xl overflow-hidden group flex flex-col justify-between text-white">
-                  
+
                   {/* Top Header in Card */}
                   <div className="flex items-center justify-between w-full">
                     <div className="inline-flex items-center gap-1.5 px-2.5 py-1 bg-white/10 backdrop-blur-md border border-white/20 text-[9px] uppercase tracking-widest font-semibold text-blue-200">
@@ -571,7 +562,7 @@ export const AboutPage: React.FC<AboutPageProps> = ({
 
                 {/* Rotating Orbital Track & 6 Satellites */}
                 <div className="absolute inset-0 flex items-center justify-center kamat-orbit-wheel">
-                  
+
                   {/* Outer Orbital Ring Line */}
                   <div className="absolute inset-4 sm:inset-6 rounded-full border-2 border-[#cfe0ee] shadow-inner pointer-events-none" />
                   <div className="absolute inset-8 sm:inset-10 rounded-full border border-dashed border-[#044F92]/20 pointer-events-none" />
@@ -592,11 +583,10 @@ export const AboutPage: React.FC<AboutPageProps> = ({
                         style={{
                           transform: `translate(${x}px, ${y}px)`
                         }}
-                        className={`absolute w-20 h-20 sm:w-24 sm:h-24 rounded-full flex flex-col items-center justify-center p-2 text-center transition-transform duration-300 z-20 cursor-pointer shadow-lg ${
-                          isActive
-                            ? 'bg-[#044F92] text-white ring-4 ring-blue-200 scale-110 shadow-2xl'
-                            : 'bg-[#044F92] text-white hover:scale-105 hover:bg-[#03396c]'
-                        }`}
+                        className={`absolute w-20 h-20 sm:w-24 sm:h-24 rounded-full flex flex-col items-center justify-center p-2 text-center transition-transform duration-300 z-20 cursor-pointer shadow-lg ${isActive
+                          ? 'bg-[#044F92] text-white ring-4 ring-blue-200 scale-110 shadow-2xl'
+                          : 'bg-[#044F92] text-white hover:scale-105 hover:bg-[#03396c]'
+                          }`}
                         aria-label={item.title}
                       >
                         {/* Synchronously Counter-Rotated Content (Keeps Text & Icons Upright) */}

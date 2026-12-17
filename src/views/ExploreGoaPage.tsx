@@ -991,7 +991,7 @@ export const ExploreGoaPage: React.FC<ExploreGoaPageProps> = ({
               style={{ clipPath: `polygon(0 0, ${aqiSliderVal}% 0, ${aqiSliderVal}% 100%, 0 100%)` }}
             >
               <img
-                src="https://images.unsplash.com/photo-1587474260584-136574528ed5?auto=format&fit=crop&w=1400&q=80"
+                src="https://media.istockphoto.com/id/458880273/photo/heavy-traffic-jam-at-chandni-chowk-in-old-delhi.jpg"
                 alt="Dense Metropolitan City Smog"
                 className="absolute inset-0 w-full h-full object-cover filter blur-[1px] brightness-75 contrast-125 saturate-50 pointer-events-none"
               />

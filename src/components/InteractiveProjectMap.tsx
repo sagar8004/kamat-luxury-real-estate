@@ -2,8 +2,8 @@
 
 import React, { useState, useEffect, useRef } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
-import { 
-  MapPin, Building, ArrowUpRight, Compass, Layers, 
+import {
+  MapPin, Building, ArrowUpRight, Compass, Layers,
   Eye, Navigation, Sparkles, Filter, Check, ZoomIn, ZoomOut, RotateCcw
 } from 'lucide-react';
 import { PropertyItem, PropertyCategory, SingleCategory } from '../types/property';
@@ -168,23 +168,20 @@ export const InteractiveProjectMap: React.FC<InteractiveProjectMapProps> = ({
           <div class="relative group cursor-pointer flex flex-col items-center">
             ${isSelected ? '<div class="absolute -inset-2.5 rounded-full bg-[#044F92]/30 kamat-pin-pulse pointer-events-none"></div>' : ''}
             
-            <div class="relative z-10 flex items-center shadow-2xl transition-all duration-300 ${
-              isSelected 
-                ? 'scale-115 ring-2 ring-white' 
-                : 'hover:scale-110'
-            }">
-              <div class="px-2 py-1 text-[10px] font-bold tracking-wider uppercase flex items-center gap-1.5 shadow-md ${
-                isSelected
-                  ? 'bg-[#044F92] text-white'
-                  : 'bg-white text-[#1a1a1a] border border-[#cfe0ee]'
-              }">
-                <span class="w-1.5 h-1.5 rounded-full ${
-                  property.status === 'ongoing' 
-                    ? 'bg-emerald-400 animate-pulse' 
-                    : property.status === 'completed'
-                    ? 'bg-[#044F92]'
-                    : 'bg-amber-400'
-                }"></span>
+            <div class="relative z-10 flex items-center shadow-2xl transition-all duration-300 ${isSelected
+            ? 'scale-115 ring-2 ring-white'
+            : 'hover:scale-110'
+          }">
+              <div class="px-2 py-1 text-[10px] font-bold tracking-wider uppercase flex items-center gap-1.5 shadow-md ${isSelected
+            ? 'bg-[#044F92] text-white'
+            : 'bg-white text-[#1a1a1a] border border-[#cfe0ee]'
+          }">
+                <span class="w-1.5 h-1.5 rounded-full ${property.status === 'ongoing'
+            ? 'bg-emerald-400 animate-pulse'
+            : property.status === 'completed'
+              ? 'bg-[#044F92]'
+              : 'bg-amber-400'
+          }"></span>
                 <span class="font-display">${property.title}</span>
               </div>
             </div>
@@ -345,11 +342,10 @@ export const InteractiveProjectMap: React.FC<InteractiveProjectMapProps> = ({
                 <button
                   key={reg}
                   onClick={() => handleRegionClick(reg)}
-                  className={`px-3 py-1 text-[11px] uppercase tracking-widest font-medium transition-all ${
-                    activeRegion === reg
+                  className={`px-3 py-1 text-[11px] uppercase tracking-widest font-medium transition-all ${activeRegion === reg
                       ? 'bg-[#044F92] text-white font-semibold shadow-sm'
                       : 'text-[#5a554e] hover:text-[#044F92]'
-                  }`}
+                    }`}
                 >
                   {reg === 'all' ? 'All Goa' : reg.replace(' Goa', '')}
                 </button>
@@ -362,11 +358,10 @@ export const InteractiveProjectMap: React.FC<InteractiveProjectMapProps> = ({
                 <button
                   key={theme}
                   onClick={() => setMapTheme(theme)}
-                  className={`px-2.5 py-1 text-[10px] uppercase tracking-wider font-semibold transition-all ${
-                    mapTheme === theme
+                  className={`px-2.5 py-1 text-[10px] uppercase tracking-wider font-semibold transition-all ${mapTheme === theme
                       ? 'bg-white text-[#1a1a1a] shadow-sm'
                       : 'text-[#8c857d] hover:text-[#1a1a1a]'
-                  }`}
+                    }`}
                   title={`Switch to ${theme} map style`}
                 >
                   {theme === 'voyager' ? 'Detailed' : theme === 'satellite' ? 'Satellite' : 'Night'}
@@ -470,10 +465,10 @@ export const InteractiveProjectMap: React.FC<InteractiveProjectMapProps> = ({
                       <span className="font-primary text-[#8c857d] text-[10px] uppercase tracking-widest">Area Size</span>
                       <span className="font-secondary font-medium text-[#1a1a1a]">{selectedPin.specs.sqftRange}</span>
                     </div>
-                    <div className="flex justify-between items-center pt-2 border-t border-[#cfe0ee]">
+                    {/* <div className="flex justify-between items-center pt-2 border-t border-[#cfe0ee]">
                       <span className="font-primary text-[#8c857d] text-[10px] uppercase tracking-widest">Starting Price</span>
                       <span className="font-bold text-[#044F92] font-display text-lg">{selectedPin.price.displayPrice}</span>
-                    </div>
+                    </div> */}
                   </div>
 
                   {/* Nearby Landmarks Distances */}

@@ -129,19 +129,19 @@ export const PagePreloader: React.FC<PagePreloaderProps> = ({
             </div>
 
             {/* Luxury Minimalist Loading Progress Accent */}
-            <div className="w-36 sm:w-48 h-[2px] bg-slate-300/60 rounded-full overflow-hidden mt-1 relative shadow-inner">
+            {/* <div className="w-36 sm:w-48 h-[2px] bg-slate-300/60 rounded-full overflow-hidden mt-1 relative shadow-inner">
               <motion.div
                 className="h-full bg-gradient-to-r from-[#044F92] via-[#1A73E8] to-[#044F92] rounded-full shadow-[0_0_8px_rgba(4,79,146,0.35)]"
                 initial={{ width: '0%' }}
                 animate={{ width: `${progress}%` }}
                 transition={{ ease: 'linear', duration: 0.1 }}
               />
-            </div>
+            </div> */}
 
             {/* Subtle Brand Tagline */}
-            <p className="mt-4 text-[10px] sm:text-xs tracking-[0.35em] uppercase text-slate-500 font-structural font-medium">
+            {/* <p className="mt-4 text-[10px] sm:text-xs tracking-[0.35em] uppercase text-slate-500 font-structural font-medium">
               Architectural Landmarks
-            </p>
+            </p> */}
           </motion.div>
         </motion.div>
       )}

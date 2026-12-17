@@ -252,7 +252,7 @@ export const HomePage: React.FC<HomePageProps> = ({
 
               <ScrollReveal variant="from-left" distance={40} delay={0.15}>
                 <p className="text-sm sm:text-base text-blue-100/80 font-light leading-relaxed">
-                  Founded in 1994 in Panaji, Kamat Realty has shaped Goa’s luxury residential landscape for over three decades with clear legal titles, on-time possession, and enduring coastal craftsmanship.
+                  Established in 2016, Kamat Realty is a sister concern of Kamat Construction Pvt. Ltd., the parent company of the Kamat Group. Over the years, it has helped shape Goa’s luxury residential landscape through a commitment to clear legal titles, timely possession, and enduring coastal craftsmanship.
                 </p>
               </ScrollReveal>
             </div>
@@ -283,7 +283,7 @@ export const HomePage: React.FC<HomePageProps> = ({
                     Goan Heritage Trust
                   </h4>
                   <p className="text-xs text-blue-100/70 font-light leading-relaxed">
-                    Founded in 1994, trusted across three generations of Goan, pan-India, and global homeowners.
+                    Established in 2016, shaping Goa’s luxury living landscape with trust and craftsmanship.
                   </p>
                 </div>
               </div>
@@ -315,7 +315,7 @@ export const HomePage: React.FC<HomePageProps> = ({
                     <Building className="w-6 h-6" />
                   </div>
                   <p className="font-secondary text-4xl font-normal text-white tracking-tight mb-2">
-                    3.2M+ Sq.Mts
+                    6.5L+ Sq.Mts
                   </p>
                   <h4 className="text-xs uppercase tracking-[0.2em] text-[#38bdf8] font-bold mb-3">
                     Delivered in Goa
@@ -334,7 +334,7 @@ export const HomePage: React.FC<HomePageProps> = ({
                     <CheckCircle2 className="w-6 h-6" />
                   </div>
                   <p className="font-secondary text-4xl font-normal text-white tracking-tight mb-2">
-                    1,450+
+                    100+
                   </p>
                   <h4 className="text-xs uppercase tracking-[0.2em] text-[#38bdf8] font-bold mb-3">
                     Happy Homeowners

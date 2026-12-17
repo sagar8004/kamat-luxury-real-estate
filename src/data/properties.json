@@ -325,7 +325,7 @@
         2,
         3
       ],
-      "sqftRange": "1,200 - 2,450 Sq.Mts",
+      "sqftRange": "110 - 157 Sq.Mts",
       "totalUnits": 30,
       "unitsAvailable": 0,
       "possessionDate": "Q3 2028",
@@ -470,10 +470,10 @@
       "bedrooms": [
         0
       ],
-      "sqftRange": "80 - 100.50 Sq.Mts",
+      "sqftRange": "109- 110 Sq.Mts",
       "totalUnits": 16,
       "unitsAvailable": 0,
-      "possessionDate": "Q4 2021",
+      "possessionDate": "Handed Over",
       "reraNumber": "PRGO06180507"
     },
     "heroImage": "/properties/kamat-vista/hero.webp",
@@ -607,14 +607,14 @@
       "unitPrice": "₹17,000 / Sq.Mts"
     },
     "specs": {
-      "bhk": "4 BHK Mediterranean Private Villas",
+      "bhk": "4 BHK Luxury Apartments",
       "bedrooms": [
         4
       ],
-      "sqftRange": "120.75 - 122.71 Sq.Mts",
+      "sqftRange": "107 - 300 Sq.Mts",
       "totalUnits": 14,
       "unitsAvailable": 0,
-      "possessionDate": "Delivered & Inhabited (2028)",
+      "possessionDate": "Q3 2028",
       "reraNumber": "PRGO10242313"
     },
     "heroImage": "/properties/kamat-avenue/hero.webp",
@@ -706,7 +706,7 @@
         3,
         4
       ],
-      "sqftRange": "198 - 260 Sq.Mts",
+      "sqftRange": "206 - 250 Sq.Mts",
       "totalUnits": 2,
       "unitsAvailable": 1,
       "possessionDate": "Delivered (2024)",
@@ -807,17 +807,17 @@
       "bedrooms": [
         5
       ],
-      "sqftRange": "5,200 - 7,100 Sq.Mts",
+      "sqftRange": "213 - 229 Sq.Mts",
       "totalUnits": 8,
       "unitsAvailable": 8,
       "possessionDate": "Launching Q1 2027",
       "reraNumber": "PRGO09221721"
     },
-    "heroImage": "/properties/signature-villa-60/hero.webp",
+    "heroImage": "/properties/signature-villa-55/hero.webp",
     "gallery": [
-      "/properties/signature-villa-60/gallery-1.webp",
-      "/properties/signature-villa-60/gallery-2.webp",
-      "/properties/signature-villa-60/gallery-3.webp"
+      "/properties/signature-villa-55/gallery-1.webp",
+      "/properties/signature-villa-55/gallery-2.webp",
+      "/properties/signature-villa-55/gallery-3.webp"
     ],
     "architecturalStyle": "Riverfront Contemporary Biophilic",
     "description": "An ultra-exclusive collection of just 8 riverfront estates directly overlooking the pristine Chapora estuary. Featuring private yacht jetty berths, infinity cantilever pools extending over the water, private wine cellars, and expansive timber decks.",
@@ -902,7 +902,7 @@
       "bedrooms": [
         5
       ],
-      "sqftRange": "5,200 - 7,100 Sq.Mts",
+      "sqftRange": "201 - 250 Sq.Mts",
       "totalUnits": 8,
       "unitsAvailable": 8,
       "possessionDate": "Launching Q1 2027",
