@@ -16,6 +16,7 @@ import { useTourModal } from '../context/TourModalContext';
 import { formatAreaUnit, AreaUnit } from '../utils/areaConverter';
 import { getLandmarkIcon, getLandmarkLabel } from '../utils/landmarkIcons';
 import { WhatsAppIcon } from '../components/WhatsAppIcon';
+import { submitLead } from '../lib/submitLead';
 
 interface PropertyDetailPageProps {
   property: PropertyItem;
@@ -61,22 +62,42 @@ export const PropertyDetailPage: React.FC<PropertyDetailPageProps> = ({
   const [activeImageIndex, setActiveImageIndex] = useState(0);
   const [activeTab, setActiveTab] = useState<'overview' | 'floorplans' | 'amenities' | 'specifications' | 'pricing'>('overview');
   const [brochureSent, setBrochureSent] = useState(false);
+  const [brochureLoading, setBrochureLoading] = useState(false);
+  const [brochureError, setBrochureError] = useState<string | null>(null);
   const [emailInput, setEmailInput] = useState('');
   const [selectedFloorPlan, setSelectedFloorPlan] = useState<number>(0);
   const [areaUnit, setAreaUnit] = useState<AreaUnit>('sqmts');
 
   const allImages = [property.heroImage, ...(property.gallery || [])];
 
-  const handleDownloadBrochure = (e: React.FormEvent) => {
+  const handleDownloadBrochure = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!emailInput) return;
-    setBrochureSent(true);
-    confetti({
-      particleCount: 50,
-      spread: 60,
-      origin: { y: 0.7 },
-      colors: ['#044F92', '#38bdf8', '#ffffff']
-    });
+    setBrochureLoading(true);
+    setBrochureError(null);
+
+    try {
+      await submitLead({
+        source: 'brochure',
+        email: emailInput,
+        propertyId: property.id,
+        propertyTitle: property.title,
+      });
+
+      setBrochureSent(true);
+      try {
+        confetti({
+          particleCount: 50,
+          spread: 60,
+          origin: { y: 0.7 },
+          colors: ['#044F92', '#38bdf8', '#ffffff']
+        });
+      } catch (err) {}
+    } catch (err) {
+      setBrochureError(err instanceof Error ? err.message : 'Unable to send dossier request.');
+    } finally {
+      setBrochureLoading(false);
+    }
   };
 
   const overallPercent = property.constructionStatus?.overallPercent || (property.status === 'completed' ? 100 : 70);
@@ -519,22 +540,28 @@ export const PropertyDetailPage: React.FC<PropertyDetailPageProps> = ({
                       ✓ Architectural Dossier dispatched to {emailInput}. Our VIP concierge will also reach out shortly.
                     </p>
                   ) : (
-                    <form onSubmit={handleDownloadBrochure} className="flex gap-2 max-w-md">
-                      <input
-                        type="email"
-                        required
-                        placeholder="Enter your email"
-                        value={emailInput}
-                        onChange={(e) => setEmailInput(e.target.value)}
-                        className="flex-1 px-3.5 py-2 bg-white border border-[#cfe0ee] text-xs text-[#1a1a1a] focus:outline-none focus:border-[#044F92]"
-                      />
-                      <button
-                        type="submit"
-                        className="px-5 py-2 bg-[#044F92] hover:bg-[#03396c] text-white text-xs font-semibold uppercase tracking-widest transition-colors shrink-0"
-                      >
-                        Send Dossier
-                      </button>
-                    </form>
+                    <div className="space-y-2 max-w-md">
+                      <form onSubmit={handleDownloadBrochure} className="flex gap-2">
+                        <input
+                          type="email"
+                          required
+                          placeholder="Enter your email"
+                          value={emailInput}
+                          onChange={(e) => setEmailInput(e.target.value)}
+                          className="flex-1 px-3.5 py-2 bg-white border border-[#cfe0ee] text-xs text-[#1a1a1a] focus:outline-none focus:border-[#044F92]"
+                        />
+                        <button
+                          type="submit"
+                          disabled={brochureLoading}
+                          className="px-5 py-2 bg-[#044F92] hover:bg-[#03396c] text-white text-xs font-semibold uppercase tracking-widest transition-colors shrink-0 disabled:opacity-50"
+                        >
+                          {brochureLoading ? 'Sending...' : 'Send Dossier'}
+                        </button>
+                      </form>
+                      {brochureError && (
+                        <p className="text-xs text-red-600">{brochureError}</p>
+                      )}
+                    </div>
                   )}
                 </div>
               </div>

@@ -14,6 +14,7 @@ import confetti from 'canvas-confetti';
 import { RedevelopmentHeroScroll } from '../components/RedevelopmentHeroScroll';
 import { ScrollReveal, StaggerContainer, StaggerItem } from '../components/ScrollReveal';
 import { useTourModal } from '../context/TourModalContext';
+import { submitLead } from '../lib/submitLead';
 
 interface RedevelopmentPageProps {
   onNavigate?: (page: string) => void;
@@ -39,19 +40,44 @@ export const RedevelopmentPage: React.FC<RedevelopmentPageProps> = ({
   });
 
   const [formSubmitted, setFormSubmitted] = useState(false);
+  const [submitting, setSubmitting] = useState(false);
+  const [formError, setFormError] = useState<string | null>(null);
   const [sliderPosition, setSliderPosition] = useState(50);
   const [activeStoryStage, setActiveStoryStage] = useState(0);
   const [activeFaq, setActiveFaq] = useState<number | null>(null);
 
-  const handleFormSubmit = (e: React.FormEvent) => {
+  const handleFormSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    setFormSubmitted(true);
-    confetti({
-      particleCount: 70,
-      spread: 70,
-      origin: { y: 0.6 },
-      colors: ['#044F92', '#00a8ff', '#ffffff']
-    });
+    setSubmitting(true);
+    setFormError(null);
+
+    try {
+      await submitLead({
+        source: 'redevelopment',
+        fullName: formData.fullName,
+        phone: formData.phone,
+        email: formData.email,
+        propertyType: formData.propertyType,
+        location: formData.location,
+        approxArea: formData.approxArea,
+        numberOfOwners: formData.numberOfOwners,
+        message: formData.message,
+      });
+
+      setFormSubmitted(true);
+      try {
+        confetti({
+          particleCount: 70,
+          spread: 70,
+          origin: { y: 0.6 },
+          colors: ['#044F92', '#00a8ff', '#ffffff']
+        });
+      } catch (err) {}
+    } catch (err) {
+      setFormError(err instanceof Error ? err.message : 'Unable to submit request. Please try again.');
+    } finally {
+      setSubmitting(false);
+    }
   };
 
   const scrollToForm = () => {
@@ -672,13 +698,20 @@ export const RedevelopmentPage: React.FC<RedevelopmentPageProps> = ({
                     />
                   </div>
 
+                  {formError && (
+                    <p className="text-xs text-red-600 bg-red-50 border border-red-200 px-3.5 py-2.5">
+                      {formError}
+                    </p>
+                  )}
+
                   <div className="pt-2">
                     <button
                       type="submit"
-                      className="w-full py-4 bg-[#044F92] hover:bg-[#03396c] text-white font-bold text-xs uppercase tracking-[0.2em] transition-all flex items-center justify-center gap-2 shadow-lg cursor-pointer"
+                      disabled={submitting}
+                      className="w-full py-4 bg-[#044F92] hover:bg-[#03396c] text-white font-bold text-xs uppercase tracking-[0.2em] transition-all flex items-center justify-center gap-2 shadow-lg cursor-pointer disabled:opacity-50"
                     >
                       <Lock className="w-4 h-4 text-cyan-300" />
-                      <span>Submit Confidential Redevelopment Request</span>
+                      <span>{submitting ? 'Submitting...' : 'Submit Confidential Redevelopment Request'}</span>
                     </button>
                     <p className="text-[10px] text-[#8c857d] text-center mt-2.5">
                       🔒 100% Confidentiality Guaranteed. Your information is protected under Kamat Realty Privacy Protocols.

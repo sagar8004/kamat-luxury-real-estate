@@ -2,13 +2,13 @@ import type { Metadata } from 'next';
 import { HomePage } from '../views/HomePage';
 
 export const metadata: Metadata = {
-  title: 'Kamat Realty | Ultra-Luxury Villas & Coastal Estates in Goa',
+  title: 'Kamat Realty | Apartments, Luxury Villas & Commercial Spaces in Goa',
   description:
-    '32 Years of Architectural Legacy in Goa. Explore bespoke luxury villas, sea-facing penthouses, and private estates in Assagao, Anjuna, Candolim, and Panaji.',
+    'Panaji-based developer with a 45+ year group legacy. Explore RERA-registered 2, 3 & 4 BHK apartments, premium villas and commercial spaces in Panaji, Porvorim, Socorro and Mapusa.',
   openGraph: {
-    title: 'Kamat Realty | Ultra-Luxury Villas & Coastal Estates in Goa',
+    title: 'Kamat Realty | Apartments, Luxury Villas & Commercial Spaces in Goa',
     description:
-      '32 Years of Architectural Legacy in Goa. Explore bespoke luxury villas, sea-facing penthouses, and private estates in Assagao, Anjuna, Candolim, and Panaji.',
+      'Panaji-based developer with a 45+ year group legacy. Explore RERA-registered 2, 3 & 4 BHK apartments, premium villas and commercial spaces in Panaji, Porvorim, Socorro and Mapusa.',
     url: 'https://kamatrealty.com',
   },
 };

@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { ShieldCheck, ArrowUp } from 'lucide-react';
 import { useTourModal } from '../context/TourModalContext';
 import { PROPERTIES } from '@/data/propertyService';
+import { submitLead } from '../lib/submitLead';
 
 interface FooterProps {
   onNavigate?: (page: string, params?: { filterStatus?: string }) => void;
@@ -16,12 +17,20 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate, onOpenTourModal }) =
   const [subMessage, setSubMessage] = useState('');
   const tourModalContext = useTourModal();
 
-  const handleSubscribe = (e: React.FormEvent) => {
+  const handleSubscribe = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!emailSub) return;
-    setSubMessage('Subscribed! You will receive priority pre-launch announcements.');
-    setEmailSub('');
-    setTimeout(() => setSubMessage(''), 4000);
+    try {
+      await submitLead({
+        source: 'newsletter',
+        email: emailSub,
+      });
+      setSubMessage('Subscribed! You will receive priority pre-launch announcements.');
+      setEmailSub('');
+      setTimeout(() => setSubMessage(''), 4000);
+    } catch (err) {
+      setSubMessage(err instanceof Error ? err.message : 'Subscription failed. Please try again.');
+    }
   };
 
   const scrollToTop = () => {
@@ -60,12 +69,12 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate, onOpenTourModal }) =
             </div>
 
             <p className="text-xs text-blue-100/80 max-w-md font-light leading-relaxed">
-              Curators of bespoke coastal estates, sea-facing penthouses, and architectural landmarks across North, Central, and South Goa. 32 years of uncompromised engineering integrity.
+              Curators of refined apartments, signature villas and landmark addresses across Panaji, Porvorim, Socorro and Mapusa. 45+ years of uncompromised engineering integrity.
             </p>
           </div>
 
           {/* Newsletter for Pre-Launch Alerts */}
-          <div className="lg:col-span-6 bg-[#044F92]/60 p-6 sm:p-8 border border-white/20 space-y-3 shadow-inner">
+          {/* <div className="lg:col-span-6 bg-[#044F92]/60 p-6 sm:p-8 border border-white/20 space-y-3 shadow-inner">
             <h4 className="text-[10px] uppercase font-bold text-white tracking-widest">Priority Pre-Launch Private Register</h4>
             <p className="text-xs text-blue-100 font-light">
               Receive private invitations and architectural floorplans before public release.
@@ -87,7 +96,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate, onOpenTourModal }) =
               </button>
             </form>
             {subMessage && <p className="text-xs text-blue-200 font-semibold">{subMessage}</p>}
-          </div>
+          </div> */}
         </div>
 
         {/* Middle Tier: Navigation Columns */}
@@ -150,8 +159,8 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate, onOpenTourModal }) =
                 </button>
               </li>
               <li><Link href="/finance" className="hover:text-white">Mortgage & ROI Yields</Link></li>
-              <li><Link href="/about" className="hover:text-white">Heritage & 32-Yr Legacy</Link></li>
-              <li><Link href="/contact" className="hover:text-white">Panaji Concierge Desk</Link></li>
+              <li><Link href="/about" className="hover:text-white">Heritage & 45-Yr Legacy</Link></li>
+              <li><Link href="/explore-goa" className="hover:text-white">Discover Goa</Link></li>
             </ul>
           </div>
 
@@ -175,7 +184,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate, onOpenTourModal }) =
           </div>
 
           <div className="flex flex-wrap items-center justify-between gap-4 pt-4 border-t border-[#044F92]/40">
-            <p>© {new Date().getFullYear()} Kamat Realty Developers Pvt. Ltd. All Rights Reserved.</p>
+            <p>© {new Date().getFullYear()} Kamat Realty Pvt. Ltd. All Rights Reserved.</p>
 
             <div className="flex items-center gap-4 text-xs">
               <span className="hover:text-white cursor-pointer transition-colors">Privacy Policy</span>

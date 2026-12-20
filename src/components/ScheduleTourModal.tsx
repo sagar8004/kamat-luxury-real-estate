@@ -7,6 +7,7 @@ import confetti from 'canvas-confetti';
 import { PROPERTIES } from '../data/propertyService';
 import { PropertyItem } from '../types/property';
 import { WhatsAppIcon } from './WhatsAppIcon';
+import { submitLead } from '../lib/submitLead';
 
 interface ScheduleTourModalProps {
   isOpen: boolean;
@@ -27,20 +28,37 @@ export const ScheduleTourModal: React.FC<ScheduleTourModalProps> = ({
   const [tourType, setTourType] = useState('in-person');
   const [submitted, setSubmitted] = useState(false);
   const [loading, setLoading] = useState(false);
+  const [error, setError] = useState<string | null>(null);
 
   if (!isOpen) return null;
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setLoading(true);
+    setError(null);
 
-    setTimeout(() => {
-      setLoading(false);
+    try {
+      const selectedProperty = PROPERTIES.find((p) => p.id === selectedPropId);
+      await submitLead({
+        source: 'schedule-tour',
+        fullName,
+        email,
+        phone,
+        propertyId: selectedPropId,
+        propertyTitle: selectedProperty?.title,
+        preferredDate: date,
+        tourType,
+      });
+
       setSubmitted(true);
       try {
         confetti({ particleCount: 60, spread: 55, origin: { y: 0.6 }, colors: ['#044F92', '#38bdf8', '#ffffff'] });
       } catch (err) {}
-    }, 700);
+    } catch (err) {
+      setError(err instanceof Error ? err.message : 'Unable to schedule tour. Please try again.');
+    } finally {
+      setLoading(false);
+    }
   };
 
   const handleReset = () => {
@@ -184,6 +202,12 @@ export const ScheduleTourModal: React.FC<ScheduleTourModalProps> = ({
                   </select>
                 </div>
               </div>
+
+              {error && (
+                <p className="text-xs text-red-600 bg-red-50 border border-red-200 px-3.5 py-2.5">
+                  {error}
+                </p>
+              )}
 
               <button
                 type="submit"

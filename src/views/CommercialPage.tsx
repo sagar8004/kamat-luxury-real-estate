@@ -12,6 +12,7 @@ import confetti from 'canvas-confetti';
 import { ScrollReveal } from '../components/ScrollReveal';
 import { useTourModal } from '../context/TourModalContext';
 import { PROPERTIES } from '../data/propertyService';
+import { submitLead } from '../lib/submitLead';
 
 export const CommercialPage: React.FC = () => {
   const tourModalContext = useTourModal();
@@ -36,6 +37,8 @@ export const CommercialPage: React.FC = () => {
     message: ''
   });
   const [formSubmitted, setFormSubmitted] = useState(false);
+  const [submitting, setSubmitting] = useState(false);
+  const [formError, setFormError] = useState<string | null>(null);
 
   // Commercial ROI Calculator State
   const [investmentAmount, setInvestmentAmount] = useState<number>(15000000); // 1.5 Cr
@@ -57,14 +60,37 @@ export const CommercialPage: React.FC = () => {
   // Selected Unit Tab in Showcase
   const [selectedUnitCategory, setSelectedUnitCategory] = useState<'all' | 'retail' | 'office' | 'fnb'>('all');
 
-  const handleFormSubmit = (e: React.FormEvent) => {
+  const handleFormSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    setFormSubmitted(true);
-    confetti({
-      particleCount: 80,
-      spread: 60,
-      origin: { y: 0.7 }
-    });
+    setSubmitting(true);
+    setFormError(null);
+
+    try {
+      await submitLead({
+        source: 'commercial',
+        fullName: formData.fullName,
+        phone: formData.phone,
+        email: formData.email,
+        purpose: formData.purpose,
+        preferredLocation: formData.preferredLocation,
+        budgetRange: formData.budgetRange,
+        businessCategory: formData.businessCategory,
+        message: formData.message,
+      });
+
+      setFormSubmitted(true);
+      try {
+        confetti({
+          particleCount: 80,
+          spread: 60,
+          origin: { y: 0.7 }
+        });
+      } catch (err) {}
+    } catch (err) {
+      setFormError(err instanceof Error ? err.message : 'Unable to submit enquiry. Please try again.');
+    } finally {
+      setSubmitting(false);
+    }
   };
 
   const commercialHighlights = [
@@ -1016,6 +1042,12 @@ export const CommercialPage: React.FC = () => {
                   />
                 </div>
 
+                {formError && (
+                  <p className="text-xs text-red-600 bg-red-50 border border-red-200 px-4 py-3">
+                    {formError}
+                  </p>
+                )}
+
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pt-2">
                   <div className="flex items-center gap-2 text-[11px] text-[#8c857d]">
                     <ShieldCheck className="w-4 h-4 text-[#044F92]" />
@@ -1024,9 +1056,10 @@ export const CommercialPage: React.FC = () => {
 
                   <button
                     type="submit"
-                    className="px-8 py-4 bg-[#044F92] hover:bg-[#03396c] text-white text-xs uppercase tracking-[0.2em] font-bold transition-all shadow-lg hover:shadow-xl cursor-pointer"
+                    disabled={submitting}
+                    className="px-8 py-4 bg-[#044F92] hover:bg-[#03396c] text-white text-xs uppercase tracking-[0.2em] font-bold transition-all shadow-lg hover:shadow-xl cursor-pointer disabled:opacity-50"
                   >
-                    Submit Investor Enquiry
+                    {submitting ? 'Submitting...' : 'Submit Investor Enquiry'}
                   </button>
                 </div>
 
