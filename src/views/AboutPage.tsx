@@ -109,44 +109,60 @@ export const AboutPage: React.FC<AboutPageProps> = ({
   // Clean Milestone Data (Strictly: Year, Badge, Title, Tagline, Description)
   const milestones: CleanMilestone[] = [
     {
+      id: 'm-2012',
+      year: '2012',
+      badge: 'Foundation',
+      title: 'Kamat Realty Is Established',
+      tagline: 'A new chapter for a 45-year Goan legacy',
+      desc: 'Mr. Ramesh A. Kamat and Mr. Rohan R. Kamat found Kamat Realty in Panaji as a sister concern of Kamat Construction Pvt. Ltd., carrying the Kamat Group\'s experience into a new generation of residential development.'
+    },
+    {
       id: 'm-2016',
       year: '2016',
-      badge: 'Foundation & Integrity',
-      title: 'The Genesis of Architectural Permanence',
-      tagline: 'Zero-litigation legal covenant established in Panaji',
-      desc: 'Founded by Er. Rajesh Kamat with an unyielding mandate: 100% single-owner clear titles, zero ancestral encumbrances, and concrete engineered for a hundred-year lifecycle against tropical coastal monsoons.'
+      badge: 'First Project',
+      title: 'Kamat Prime, Porvorim',
+      tagline: 'Operations begin with a mixed-use landmark',
+      desc: 'Kamat Realty commences operations with Kamat Prime, a mixed-use building in Porvorim housing commercial tenants including Triumph Goa and Casa Jeri.'
     },
     {
       id: 'm-2018',
       year: '2018',
-      badge: 'Coastal Horizon',
-      title: 'Miramar Oceanfront Skyline Landmark',
-      tagline: 'First acoustic & thermal glazed residences on the Arabian sea shoreline',
-      desc: 'Delivered landmark sea-facing penthouses and commercial headquarters. Pioneered German soundproof Schuco glazing and multi-tier sub-basement waterproofing along the Mandovi estuary.'
+      badge: 'Growth',
+      title: 'Kamat Vista, Mapusa',
+      tagline: 'Bringing the Kamat standard to North Goa',
+      desc: 'A residential and commercial building in the heart of Mapusa, extending Kamat Realty\'s presence across North Goa.'
     },
     {
       id: 'm-2019',
       year: '2019',
-      badge: 'Private Pool Estates',
-      title: 'Boutique Forest & Riverfront Enclaves',
-      tagline: 'Artisanal Portuguese heritage estates with private heated plunge pools',
-      desc: 'Expanded into ultra-luxury low-density villa sanctuaries in Assagao, Candolim, and Siolim. Integrated double-height teakwood ceilings, laterite stone masonry, and private infinity saltwater pools.'
+      badge: 'Hospitality & Villas',
+      title: 'Vivanta by Taj and Villas 55A & 55B',
+      tagline: 'Hospitality heritage meets private villa living',
+      desc: 'The year saw the completion of Vivanta by Taj, Miramar, a hospitality project from the Kamat Group. It also saw the delivery of Villas 55A & 55B in Socorro, marking Kamat Realty\'s entry into premium villa development.'
     },
     {
-      id: 'm-2023',
-      year: '2023',
-      badge: 'Green Innovation',
-      title: 'Eco-Sustainable Biophilic Masterplans',
-      tagline: '70% open green spaces, solar micro-grids & rainwater aquifers',
-      desc: 'Achieved IGBC Gold pre-certification standards across new residential communities. Deployed solar thermal grids, vehicle-free elevated podiums, and native Goan bio-retention landscaping.'
+      id: 'm-2021',
+      year: '2021',
+      badge: 'Signature Villas',
+      title: 'Signature Villas, Socorro',
+      tagline: 'Villas 32A, 32B, 60A & 60B delivered',
+      desc: 'Four more luxury villas were added to the Signature Villas collection in Socorro, strengthening Kamat Realty\'s premium villa vertical.'
+    },
+    {
+      id: 'm-2024',
+      year: '2024',
+      badge: 'New Structure',
+      title: 'Kamat Property Developers LLP',
+      tagline: 'A formal structure for the next phase of growth',
+      desc: 'Kamat Property Developers LLP was formed, setting the stage for the current pipeline of ongoing projects across Panaji and Porvorim.'
     },
     {
       id: 'm-2026',
       year: '2026+',
-      badge: 'The Next Generation',
-      title: 'Next-Gen Mixed-Use Landmarks Portfolio',
-      tagline: 'Kamat Crest, Kamat Prime, Kamat Promenade, Kamat Vista & Signature Villas',
-      desc: 'Delivering an extraordinary portfolio of dual-category mixed-use residences, corporate suites, and waterfront mansions with IoT smart home automation, VIP butler services, and private yacht jetty access.'
+      badge: 'The Next Chapter',
+      title: 'Ongoing Developments Across Panaji & Porvorim',
+      tagline: 'Kamat Avenue, Kamat Promenade I & II, Kamat Palms and Kamat Lofts',
+      desc: 'Spacious 4 BHK residences in Altinho, premium 2 and 3 BHK apartments with ground-level retail in Miramar, and new residential developments in Tonca and Porvorim, all built on the same pillars of clear title, quality and timely delivery.'
     }
   ];
 
@@ -257,7 +273,7 @@ export const AboutPage: React.FC<AboutPageProps> = ({
           <ScrollReveal variant="from-left" distance={40}>
             <div className="inline-flex items-center gap-2 px-3 py-1 bg-white/10 border border-white/20 text-white text-[10px] uppercase tracking-[0.25em]">
               <Sparkles className="w-3 h-3 text-blue-200" />
-              <span>32 Years of Architectural Integrity in Goa</span>
+              <span>45 Years of Architectural Integrity in Goa</span>
             </div>
           </ScrollReveal>
 
@@ -399,7 +415,7 @@ export const AboutPage: React.FC<AboutPageProps> = ({
                 {/* Live Core Guarantees Grid */}
                 <div className="grid grid-cols-3 gap-2 pt-4 mt-2 border-t border-[#e5e1da] text-center">
                   <div className="p-2 bg-[#fdfcfb] border border-[#e5e1da]">
-                    <p className="font-mono text-base font-bold text-[#044F92]">32+ Yrs</p>
+                    <p className="font-mono text-base font-bold text-[#044F92]">45+ Yrs</p>
                     <p className="text-[9px] text-[#8c857d] uppercase tracking-wider mt-0.5 font-medium">Proven Handover</p>
                   </div>
                   <div className="p-2 bg-[#fdfcfb] border border-[#e5e1da]">

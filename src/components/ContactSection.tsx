@@ -98,7 +98,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ onOpenTourModal 
                   </div>
                   <div>
                     <h3 className="font-display text-xl font-semibold text-[#1a1a1a]">Panaji Corporate Office</h3>
-                    <p className="text-[10px] text-[#044F92] uppercase tracking-widest font-semibold">Executive & Design Studio</p>
+                    {/* <p className="text-[10px] text-[#044F92] uppercase tracking-widest font-semibold">Executive & Design Studio</p> */}
                   </div>
                 </div>
 
@@ -109,7 +109,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ onOpenTourModal 
                   </p>
                   <p className="flex items-center gap-2.5">
                     <Phone className="w-4 h-4 text-[#044F92] shrink-0" />
-                    <a href="tel:+918767030983" className="hover:text-[#044F92] font-mono text-[#1a1a1a] font-medium">+91 876 703 0983 / +91 738 768 2343</a>
+                    <a href="tel:+918767030983" className="hover:text-[#044F92] font-mono text-[#1a1a1a] font-medium">+91 876 703 0983 / +91 766 635 7661</a>
                   </p>
                   <p className="flex items-center gap-2.5">
                     <Mail className="w-4 h-4 text-[#044F92] shrink-0" />

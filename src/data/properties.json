@@ -974,5 +974,105 @@
       }
     ],
     "featured": true
+  },
+  {
+    "id": "kamat-palms-tonca",
+    "slug": "kamat-palms-tonca",
+    "title": "Kamat Palms",
+    "tagline": "New Launch Residences in Tonca, Caranzalem",
+    "status": "ongoing",
+    "category": "apartment",
+    "location": {
+      "area": "Tonca",
+      "region": "North Goa",
+      "city": "Panaji",
+      "state": "Goa",
+      "coordinates": {
+        "lat": 15.4655,
+        "lng": 73.8095,
+        "xPercent": 45,
+        "yPercent": 55
+      },
+      "address": "Kamat Palms, Tonca, Caranzalem, Panaji, Goa"
+    },
+    "price": {
+      "displayPrice": "₹1.65 Cr Onwards",
+      "startingNumeric": 16500000,
+      "unitPrice": "₹1,50,000 / Sq.Mts"
+    },
+    "specs": {
+      "bhk": "2 & 3 BHK Apartments",
+      "bedrooms": [
+        2,
+        3
+      ],
+      "sqftRange": "95 - 140 Sq.Mts",
+      "totalUnits": 15,
+      "unitsAvailable": 15,
+      "possessionDate": "Dec 2029",
+      "reraNumber": "PRGO12262842"
+    },
+    "heroImage": "/properties/kamat-palms/hero.webp",
+    "gallery": [
+      "/properties/kamat-palms/gallery-1.webp",
+      "/properties/kamat-palms/gallery-2.webp",
+      "/properties/kamat-palms/gallery-3.webp"
+    ],
+    "architecturalStyle": "Contemporary Urban Residential",
+    "description": "Kamat Palms is a new-launch, RERA-registered residential development by Kamat Property Developers in Tonca, one of Panaji's most convenient residential pockets. Spread over 0.39 acres with 63% open area, the project offers 15 thoughtfully planned homes in a single phase. Built with durable materials and efficient use of space, the interiors focus on comfort, light and everyday practicality.",
+    "highlights": [
+      "New launch with possession expected in December 2029",
+      "RERA registered: PRGO12262842",
+      "Boutique community of just 15 units on 0.39 acres",
+      "63% open area for light, ventilation and breathing space",
+      "Prime Tonca, Caranzalem location close to Panaji city and Miramar",
+      "Backed by the Kamat Group's 45+ year legacy in Goan real estate"
+    ],
+    "amenities": [
+      "Paved Compound",
+      "Internal Street Lights",
+      "Well-Maintained Internal Roads"
+    ],
+    "floorPlans": [
+      {
+        "name": "Typical Floor Plan: 2 BHK",
+        "type": "2 BHK Apartment",
+        "carpetArea": "80 Sq.Mts",
+        "superBuiltUp": "95 Sq.Mts",
+        "image": "/properties/kamat-palms/2bhk-floor-plan.webp",
+        "priceEstimate": "₹1.65 Cr"
+      },
+      {
+        "name": "Typical Floor Plan: 3 BHK",
+        "type": "3 BHK Apartment",
+        "carpetArea": "118 Sq.Mts",
+        "superBuiltUp": "140 Sq.Mts",
+        "image": "/properties/kamat-palms/3bhk-floor-plan.webp",
+        "priceEstimate": "₹2.10 Cr"
+      }
+    ],
+    "landmarks": [
+      {
+        "name": "Indira Smruti Raikar Nursing Home",
+        "distance": "Nearby",
+        "type": "hospital"
+      },
+      {
+        "name": "Caranzalem Beach",
+        "distance": "5 mins",
+        "type": "beach"
+      },
+      {
+        "name": "Miramar Beach",
+        "distance": "8 mins",
+        "type": "beach"
+      },
+      {
+        "name": "Panaji City Centre",
+        "distance": "10 mins",
+        "type": "city"
+      }
+    ],
+    "featured": true
   }
 ]

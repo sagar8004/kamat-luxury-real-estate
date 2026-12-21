@@ -168,7 +168,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate, onOpenTourModal }) =
             <h5 className="font-semibold text-white uppercase tracking-widest text-[10px] mb-4">Corporate Office</h5>
             <div className="space-y-2.5 text-blue-100/80">
               <p>501, Kamat Metropolis, Behind Caculo Mall, St. Inez, Panaji, Goa 403001</p>
-              <p className="font-mono text-white font-medium">+91 876 703 0983 / +91 738 768 2343</p>
+              <p className="font-mono text-white font-medium">+91 876 703 0983 / +91 766 635 7661</p>
               <p>sales@kamatrealty.com</p>
             </div>
           </div>

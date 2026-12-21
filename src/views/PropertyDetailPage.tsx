@@ -92,7 +92,7 @@ export const PropertyDetailPage: React.FC<PropertyDetailPageProps> = ({
           origin: { y: 0.7 },
           colors: ['#044F92', '#38bdf8', '#ffffff']
         });
-      } catch (err) {}
+      } catch (err) { }
     } catch (err) {
       setBrochureError(err instanceof Error ? err.message : 'Unable to send dossier request.');
     } finally {
@@ -532,7 +532,7 @@ export const PropertyDetailPage: React.FC<PropertyDetailPageProps> = ({
                 </div>
 
                 {/* Instant Brochure Dispatch */}
-                <div className="mt-6 p-6 bg-[#f2f7fc] border border-[#cfe0ee] space-y-3">
+                {/* <div className="mt-6 p-6 bg-[#f2f7fc] border border-[#cfe0ee] space-y-3">
                   <h4 className="font-display text-xl text-[#044F92]">Download Official Architectural Dossier</h4>
                   <p className="text-xs text-[#4a4540]">Receive high-resolution floor plans, unit allocations, and structural specs directly in your inbox.</p>
                   {brochureSent ? (
@@ -563,7 +563,7 @@ export const PropertyDetailPage: React.FC<PropertyDetailPageProps> = ({
                       )}
                     </div>
                   )}
-                </div>
+                </div> */}
               </div>
             )}
           </div>
